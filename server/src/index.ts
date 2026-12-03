@@ -12,10 +12,22 @@ const port = Number(process.env.API_PORT ?? 3001);
 
 app.disable('x-powered-by');
 const appOrigins = new Set([new URL(process.env.APP_URL ?? 'http://localhost:3000').origin]);
-if (process.env.NODE_ENV !== 'production') appOrigins.add('http://localhost:3000');
+if (process.env.NODE_ENV !== 'production') {
+  appOrigins.add('http://localhost:3000');
+}
 app.use((request, response, next) => {
   const origin = request.get('origin');
-  if (origin && appOrigins.has(origin)) {
+  let originUrl: URL | undefined;
+  if (origin) {
+    try {
+      originUrl = new URL(origin);
+    } catch {
+      originUrl = undefined;
+    }
+  }
+  const isLocalDevOrigin = process.env.NODE_ENV !== 'production' &&
+    originUrl?.hostname === 'localhost' && ['http:', 'https:'].includes(originUrl.protocol);
+  if (origin && (appOrigins.has(origin) || isLocalDevOrigin)) {
     response.setHeader('Access-Control-Allow-Origin', origin);
     response.setHeader('Access-Control-Allow-Credentials', 'true');
     response.vary('Origin');

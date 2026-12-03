@@ -21,7 +21,7 @@ npm install
 ```bash
 npm run dev
 ```
-La aplicación estará disponible de inmediato en `http://localhost:3000` (o el puerto configurado).
+La aplicación estará disponible en `http://localhost:3000` (o el puerto configurado). Para iniciar sesión, también debes preparar MySQL y ejecutar la API como se indica en **Preparar MySQL**.
 
 ### 3. Compilar para producción
 ```bash
@@ -55,7 +55,7 @@ La tienda guarda sus datos en MySQL. Prisma crea las tablas y Express comunica l
    npm run db:migrate -- --name inicial
    npm run db:seed
    ```
-5. Abre dos terminales. En la primera ejecuta `npm run dev:api`; en la segunda, `npm run dev`. La tienda queda en `http://localhost:3000` y el cliente se conecta directamente a `http://localhost:3001/api`. Si la API está en otra dirección, define `VITE_API_BASE_URL` (incluyendo `/api`) antes de iniciar Vite. En producción, `APP_URL` debe coincidir con el origen de la tienda para permitir las solicitudes con sesión; en desarrollo se permite además `http://localhost:3000`.
+5. Abre dos terminales. En la primera ejecuta `npm run dev:api`; en la segunda, `npm run dev`. La tienda queda en `http://localhost:3000` y Vite reenvía las solicitudes `/api` a `http://localhost:3001`, incluyendo la cookie de sesión. Si la API está en otra dirección, define `VITE_API_BASE_URL` (incluyendo `/api`) antes de iniciar Vite. En producción, sirve o reenvía `/api` desde el mismo origen de la tienda, o configura `VITE_API_BASE_URL` y `APP_URL` según el origen real para permitir las solicitudes con sesión.
 6. En MySQL Workbench, actualiza el panel de esquemas para ver las tablas y los productos cargados.
 
 ### Probar pagos con Mercado Pago
